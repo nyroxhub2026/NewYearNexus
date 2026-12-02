@@ -1,0 +1,29 @@
+# NewYearNexus configuration
+# All messages are editable. Use & color codes.
+
+settings:
+  enabled: true
+  language: en
+
+holiday:
+  permanent-mode: true
+  christmas-world-effects: true
+  snowfall:
+    enabled: true
+    worlds:
+      - world
+    # Particle amount per player update.
+    amount: 12
+
+countdown:
+  enabled: true
+  timezone: "UTC"
+
+messages:
+  prefix: "&b&lNewYearNexus &8» "
+  enabled: "&aNewYearNexus is enabled."
+  disabled: "&cNewYearNexus is disabled in the configuration."
+  no-permission: "&cYou do not have permission."
+  reload: "&aConfiguration reloaded."
+  about: "&fRunning &bNewYearNexus &fversion &e%version%&f."
+  usage: "&7Use: &f/nynexus [about|reload]"
