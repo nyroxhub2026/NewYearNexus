@@ -1,16 +1,14 @@
 name: NewYearNexus
-version: 1.1.0
+version: 1.2.0
 main: com.newyearnexus.NewYearNexus
 api-version: '1.20'
 author: NyroxHub
 description: A permanent Christmas and New Year experience.
-
 commands:
   nynexus:
     description: Main NewYearNexus command.
-    usage: /nynexus [about|tree|reload]
+    usage: /nynexus [about|countdown|tree|reload]
     aliases: [newyearnexus, nyn]
-
 permissions:
   newyearnexus.admin:
     description: Allows managing NewYearNexus.
