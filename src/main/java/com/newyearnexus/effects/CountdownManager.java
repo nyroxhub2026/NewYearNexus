@@ -14,7 +14,6 @@ import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
-import java.time.format.DateTimeParseException;
 
 public final class CountdownManager {
     private final NewYearNexus plugin;
@@ -33,7 +32,7 @@ public final class CountdownManager {
             LocalDateTime dateTime = LocalDateTime.parse(
                     plugin.getConfig().getString("countdown.target", "2027-01-01T00:00:00"));
             target = dateTime.atZone(zone);
-        } catch (DateTimeParseException | java.time.DateTimeException exception) {
+        } catch (java.time.DateTimeException exception) {
             plugin.getLogger().severe("Invalid countdown date or timezone: " + exception.getMessage());
             return;
         }
