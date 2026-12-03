@@ -2,45 +2,41 @@
 
 **Permanent New Year Plugin — Full Christmas World.**
 
-NewYearNexus adds a year-round Christmas atmosphere, Santa gifts, daily missions, an original note-block New Year melody, snowfall and a live countdown.
+V1.4 adds a Christmas quests GUI and targets broad Bukkit/Spigot API compatibility.
 
-## V1.3 features
-- Permanent configurable snowfall in selected worlds
-- Decorative Christmas tree with colorful ornaments
-- Live countdown to 2027-01-01 in a configurable time zone
+## Compatibility target
+- Minecraft 1.16.5 — Java 16 runtime
+- Minecraft 1.19.x — Java 17 runtime
+- Minecraft 1.20.1–1.20.4 — Java 17 runtime
+- Minecraft 1.20.5–1.21.x — Java 21 runtime
+- Minecraft 26.1+ including 26.2 — Java 25 runtime
+
+The plugin is compiled to Java 16 bytecode against the Spigot 1.16.5 API and declares API version 1.16. The newer targets still require real server-side testing before being advertised as fully verified. Paper's Java requirements are determined by the server version, not by this plugin.
+
+## Features
+- Configurable snowfall in selected worlds
+- Decorative Christmas tree with ornaments
+- Countdown to New Year with configurable timezone
 - New Year broadcast and fireworks
-- Santa Claus villager NPC with one daily gift per player
-- Daily snowball mission: collect the configured number of snowballs for 3 emeralds
-- Original festive bell/chime melody; each player can toggle it
-- Armenian, English and Russian message translations
-- Time zone can be changed independently of the language
-- GitHub Actions builds and uploads the plugin JAR
-
-## Requirements
-- Spigot or Paper 1.20.1+
-- Java 17+
+- Santa villager NPC with daily gifts
+- Daily snowball quest with emerald reward
+- Festive bell/chime melody, toggleable by each player
+- Armenian, English and Russian messages
+- Christmas Quests inventory GUI with quest progress and music control
 
 ## Commands
 | Command | Description | Permission |
 |---|---|---|
 | /nynexus | Plugin information | — |
 | /nynexus countdown | Show countdown | — |
-| /nynexus tree | Create a decorated tree | newyearnexus.tree |
-| /nynexus santa | Spawn Santa beside you | newyearnexus.admin |
-| /nynexus music | Toggle the original festive melody | — |
-| /nynexus mission | Show daily snowball mission progress | — |
-| /nynexus language hy\|en\|ru | Change plugin message language | newyearnexus.admin |
-| /nynexus timezone Asia/Yerevan | Change countdown and daily reset time zone | newyearnexus.admin |
+| /nynexus quests | Open Christmas Quests GUI | — |
+| /nynexus mission | Open quest GUI | — |
+| /nynexus tree | Create decorated tree | newyearnexus.tree |
+| /nynexus santa | Spawn Santa | newyearnexus.admin |
+| /nynexus music | Toggle festive melody | — |
+| /nynexus language hy\|en\|ru | Change messages language | newyearnexus.admin |
+| /nynexus timezone Asia/Yerevan | Set timezone | newyearnexus.admin |
 | /nynexus reload | Reload config and effects | newyearnexus.admin |
 
-## Configuration
-- `settings.language`: `hy`, `en`, or `ru`
-- `countdown.timezone`: any valid Java time-zone ID, e.g. `Asia/Yerevan`, `Europe/Moscow`, `America/New_York`
-- `music.enabled`, `music.volume`, and `music.note-interval-ticks` control the original note-block melody
-- `missions.snowball-goal` sets the daily mission target
-- All player-facing messages are under `messages.translations`
-
-The melody is an original sequence played with Minecraft bell and chime sounds, not a recording of a copyrighted commercial song.
-
 ## Build
-Run `mvn clean package`. The JAR is created in `target/`.
+Run `mvn clean package`. The output JAR is in `target/`. GitHub Actions builds on Java 16, 17, 21 and 25.
