@@ -1,11 +1,14 @@
 package com.newyearnexus;
 
 import com.newyearnexus.commands.NexusCommand;
+import com.newyearnexus.effects.SnowfallManager;
 import org.bukkit.ChatColor;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class NewYearNexus extends JavaPlugin {
+
+    private SnowfallManager snowfallManager;
 
     @Override
     public void onEnable() {
@@ -17,6 +20,9 @@ public final class NewYearNexus extends JavaPlugin {
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
+
+        snowfallManager = new SnowfallManager(this);
+        snowfallManager.start();
 
         NexusCommand executor = new NexusCommand(this);
         command.setExecutor(executor);
@@ -31,7 +37,16 @@ public final class NewYearNexus extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (snowfallManager != null) {
+            snowfallManager.stop();
+        }
         getLogger().info("NewYearNexus has been disabled.");
+    }
+
+    public void restartEffects() {
+        if (snowfallManager != null) {
+            snowfallManager.start();
+        }
     }
 
     public String message(String path) {
