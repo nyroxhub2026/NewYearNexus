@@ -1,10 +1,8 @@
 # NewYearNexus configuration
 # All messages are editable. Use & color codes.
-
 settings:
   enabled: true
   language: en
-
 holiday:
   permanent-mode: true
   christmas-world-effects: true
@@ -12,13 +10,15 @@ holiday:
     enabled: true
     worlds:
       - world
-    # Particle amount per player update (1-100).
     amount: 12
-
 countdown:
   enabled: true
-  timezone: "UTC"
-
+  timezone: "Asia/Yerevan"
+  target: "2027-01-01T00:00:00"
+  completed: false
+fireworks:
+  enabled: true
+  bursts: 4
 messages:
   prefix: "&b&lNewYearNexus &8» "
   enabled: "&aNewYearNexus is enabled."
@@ -29,4 +29,6 @@ messages:
   tree-blocked: "&cThere is not enough empty space to place the tree."
   reload: "&aConfiguration reloaded."
   about: "&fRunning &bNewYearNexus &fversion &e%version%&f."
-  usage: "&7Use: &f/nynexus [about|tree|reload]"
+  countdown: "&eTime until New Year: &b%time%"
+  new-year: "&6&lHAPPY NEW YEAR 2027! &aWelcome to a new adventure!"
+  usage: "&7Use: &f/nynexus [about|countdown|tree|reload]"
