@@ -1,17 +1,17 @@
 name: NewYearNexus
-version: 1.2.0
+version: 1.3.0
 main: com.newyearnexus.NewYearNexus
 api-version: '1.20'
 author: NyroxHub
-description: A permanent Christmas and New Year experience.
+description: A permanent Christmas and New Year experience with Santa, missions and music.
 commands:
   nynexus:
     description: Main NewYearNexus command.
-    usage: /nynexus [about|countdown|tree|reload]
+    usage: /nynexus [about|countdown|tree|santa|music|mission|language|timezone|reload]
     aliases: [newyearnexus, nyn]
 permissions:
   newyearnexus.admin:
-    description: Allows managing NewYearNexus.
+    description: Allows managing NewYearNexus and spawning Santa.
     default: op
   newyearnexus.tree:
     description: Allows creating a decorative Christmas tree.
