@@ -12,7 +12,7 @@ holiday:
     enabled: true
     worlds:
       - world
-    # Particle amount per player update.
+    # Particle amount per player update (1-100).
     amount: 12
 
 countdown:
@@ -24,6 +24,9 @@ messages:
   enabled: "&aNewYearNexus is enabled."
   disabled: "&cNewYearNexus is disabled in the configuration."
   no-permission: "&cYou do not have permission."
+  players-only: "&cThis command can only be used in-game."
+  tree-created: "&aA Christmas tree has been created in front of you!"
+  tree-blocked: "&cThere is not enough empty space to place the tree."
   reload: "&aConfiguration reloaded."
   about: "&fRunning &bNewYearNexus &fversion &e%version%&f."
-  usage: "&7Use: &f/nynexus [about|reload]"
+  usage: "&7Use: &f/nynexus [about|tree|reload]"
