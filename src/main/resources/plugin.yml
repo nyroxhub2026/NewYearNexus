@@ -8,10 +8,13 @@ description: A permanent Christmas and New Year experience.
 commands:
   nynexus:
     description: Main NewYearNexus command.
-    usage: /nynexus [about|reload]
+    usage: /nynexus [about|tree|reload]
     aliases: [newyearnexus, nyn]
 
 permissions:
   newyearnexus.admin:
     description: Allows managing NewYearNexus.
+    default: op
+  newyearnexus.tree:
+    description: Allows creating a decorative Christmas tree.
     default: op
