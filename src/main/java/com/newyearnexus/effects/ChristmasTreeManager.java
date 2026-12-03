@@ -79,7 +79,7 @@ public final class ChristmasTreeManager {
     private static boolean isReplaceable(Material material) {
         return material.isAir()
                 || material == Material.SNOW
-                || material == Material.SHORT_GRASS
+                || material == Material.GRASS
                 || material == Material.TALL_GRASS
                 || material == Material.FERN
                 || material == Material.LARGE_FERN;
