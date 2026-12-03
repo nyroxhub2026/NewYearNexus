@@ -7,11 +7,12 @@ V1.4 adds a Christmas quests GUI and targets broad Bukkit/Spigot API compatibili
 ## Compatibility target
 - Minecraft 1.16.5 — Java 16 runtime
 - Minecraft 1.19.x — Java 17 runtime
-- Minecraft 1.20.1–1.20.4 — Java 17 runtime
+- Spigot 1.20.1–1.20.4 — Java 17 runtime
+- Paper 1.20.1–1.20.4 — Java 21 recommended by PaperMC
 - Minecraft 1.20.5–1.21.x — Java 21 runtime
 - Minecraft 26.1+ including 26.2 — Java 25 runtime
 
-The plugin is compiled to Java 16 bytecode against the Spigot 1.16.5 API and declares API version 1.16. The newer targets still require real server-side testing before being advertised as fully verified. Paper's Java requirements are determined by the server version, not by this plugin.
+The plugin is compiled to Java 16 bytecode against the Spigot 1.16.5 API and declares API version 1.16. The newer targets still require real server-side testing before being advertised as fully verified. Always follow the Java requirement of your exact server software; Paper's recommendation can differ from Spigot's.
 
 ## Features
 - Configurable snowfall in selected worlds
