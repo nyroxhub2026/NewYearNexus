@@ -1,8 +1,8 @@
-# NewYearNexus configuration
-# All messages are editable. Use & color codes.
+# NewYearNexus V1.3 configuration
+# Language and timezone are separate settings.
 settings:
   enabled: true
-  language: en
+  language: hy # hy, en, ru
 holiday:
   permanent-mode: true
   christmas-world-effects: true
@@ -19,16 +19,83 @@ countdown:
 fireworks:
   enabled: true
   bursts: 4
+music:
+  enabled: true
+  volume: 0.65
+  note-interval-ticks: 10
+santa:
+  name: "&c&lSanta Claus"
+missions:
+  snowball-goal: 16
 messages:
-  prefix: "&b&lNewYearNexus &8» "
-  enabled: "&aNewYearNexus is enabled."
-  disabled: "&cNewYearNexus is disabled in the configuration."
-  no-permission: "&cYou do not have permission."
-  players-only: "&cThis command can only be used in-game."
-  tree-created: "&aA Christmas tree has been created in front of you!"
-  tree-blocked: "&cThere is not enough empty space to place the tree."
-  reload: "&aConfiguration reloaded."
-  about: "&fRunning &bNewYearNexus &fversion &e%version%&f."
-  countdown: "&eTime until New Year: &b%time%"
-  new-year: "&6&lHAPPY NEW YEAR 2027! &aWelcome to a new adventure!"
-  usage: "&7Use: &f/nynexus [about|countdown|tree|reload]"
+  translations:
+    hy:
+      prefix: "&b&lNewYearNexus &8» "
+      about: "&fԳործարկված է &bNewYearNexus &fտարբերակ &e%version%&f։"
+      countdown: "&eՄինչև Նոր տարի՝ &b%time%"
+      reload: "&aԿարգավորումները թարմացվեցին։"
+      no-permission: "&cԴուք չունեք թույլտվություն։"
+      players-only: "&cԱյս հրամանը հասանելի է միայն խաղացողներին։"
+      tree-created: "&aՏոնածառը տեղադրվեց։"
+      tree-blocked: "&cՏոնածառի համար ազատ տարածք չկա։"
+      santa-spawned: "&aՁմեռ պապը հայտնվեց ձեր կողքին։"
+      santa-gift: "&aՁմեռ պապը ձեզ նվիրեց 12 թխվածքաբլիթ և 2 ոսկի։"
+      santa-again: "&eԱյսօրվա նվերն արդեն ստացել եք։ Վաղը վերադարձեք։"
+      mission-hint: "&bՕրվա առաջադրանք՝ հավաքեք 16 ձնագնդի։"
+      mission-status: "&eՁեր ձնագնդիների առաջադրանքը՝ &b%progress%"
+      mission-complete: "&6&lԱռաջադրանքը կատարված է։ &aՍտացաք 3 զմրուխտ։"
+      mission-done-status: "Կատարված է"
+      music-on: "&aՆոր տարվա մեղեդին միացված է։"
+      music-off: "&eՆոր տարվա մեղեդին անջատված է։"
+      language-set: "&aԼեզուն փոխվեց՝ հայերեն։"
+      timezone-set: "&aԺամային գոտին փոխվեց՝ &f%zone%"
+      timezone-invalid: "&cԱյդ ժամային գոտին ճանաչված չէ։"
+      new-year: "&6&lՇՆՈՐՀԱՎՈՐ ՆՈՐ ՏԱՐԻ 2027։ &aԹող տարին լի լինի ուրախությամբ։"
+      usage: "&7Օգտագործում՝ &f/nynexus [about|countdown|tree|santa|music|mission|language|timezone|reload]"
+    en:
+      prefix: "&b&lNewYearNexus &8» "
+      about: "&fRunning &bNewYearNexus &fversion &e%version%&f."
+      countdown: "&eTime until New Year: &b%time%"
+      reload: "&aConfiguration reloaded."
+      no-permission: "&cYou do not have permission."
+      players-only: "&cThis command can only be used in-game."
+      tree-created: "&aThe Christmas tree has been placed!"
+      tree-blocked: "&cThere is not enough empty space for the tree."
+      santa-spawned: "&aSanta has appeared beside you."
+      santa-gift: "&aSanta gave you 12 cookies and 2 gold ingots!"
+      santa-again: "&eYou already received today's gift. Come back tomorrow!"
+      mission-hint: "&bDaily mission: collect 16 snowballs."
+      mission-status: "&eYour snowball mission: &b%progress%"
+      mission-complete: "&6&lMission complete! &aYou received 3 emeralds."
+      mission-done-status: "Completed"
+      music-on: "&aThe New Year melody is now playing."
+      music-off: "&eThe New Year melody has been stopped."
+      language-set: "&aLanguage changed to English."
+      timezone-set: "&aTimezone changed to &f%zone%"
+      timezone-invalid: "&cUnknown timezone."
+      new-year: "&6&lHAPPY NEW YEAR 2027! &aWishing you a joyful year!"
+      usage: "&7Usage: &f/nynexus [about|countdown|tree|santa|music|mission|language|timezone|reload]"
+    ru:
+      prefix: "&b&lNewYearNexus &8» "
+      about: "&fЗапущен &bNewYearNexus &fверсии &e%version%&f."
+      countdown: "&eДо Нового года: &b%time%"
+      reload: "&aНастройки перезагружены."
+      no-permission: "&cУ вас нет разрешения."
+      players-only: "&cЭта команда доступна только игрокам."
+      tree-created: "&aНовогодняя ёлка установлена!"
+      tree-blocked: "&cНедостаточно свободного места для ёлки."
+      santa-spawned: "&aСанта появился рядом с вами."
+      santa-gift: "&aСанта подарил вам 12 печений и 2 золотых слитка!"
+      santa-again: "&eВы уже получили сегодняшний подарок. Возвращайтесь завтра!"
+      mission-hint: "&bЗадание дня: соберите 16 снежков."
+      mission-status: "&eВаше задание со снежками: &b%progress%"
+      mission-complete: "&6&lЗадание выполнено! &aВы получили 3 изумруда."
+      mission-done-status: "Выполнено"
+      music-on: "&aНовогодняя мелодия включена."
+      music-off: "&eНовогодняя мелодия выключена."
+      language-set: "&aЯзык изменён на русский."
+      timezone-set: "&aЧасовой пояс изменён на &f%zone%"
+      timezone-invalid: "&cНеизвестный часовой пояс."
+      new-year: "&6&lС НОВЫМ 2027 ГОДОМ! &aЖелаем радости и удачи!"
+      usage: "&7Использование: &f/nynexus [about|countdown|tree|santa|music|mission|language|timezone|reload]"
+player-data: {}
