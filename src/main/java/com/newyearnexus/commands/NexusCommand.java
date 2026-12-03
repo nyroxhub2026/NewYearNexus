@@ -1,11 +1,13 @@
 package com.newyearnexus.commands;
 
 import com.newyearnexus.NewYearNexus;
-import org.bukkit.ChatColor;
+import com.newyearnexus.effects.ChristmasTreeManager;
+import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
+import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,7 +35,33 @@ public final class NexusCommand implements CommandExecutor, TabCompleter {
             }
 
             plugin.reloadConfig();
+            plugin.restartEffects();
             sender.sendMessage(plugin.message("reload"));
+            return true;
+        }
+
+        if (args[0].equalsIgnoreCase("tree")) {
+            if (!(sender instanceof Player player)) {
+                sender.sendMessage(plugin.message("players-only"));
+                return true;
+            }
+            if (!player.hasPermission("newyearnexus.tree")) {
+                player.sendMessage(plugin.message("no-permission"));
+                return true;
+            }
+
+            Location inFront = player.getLocation().clone()
+                    .add(player.getLocation().getDirection().setY(0).normalize().multiply(3));
+            int treeX = inFront.getBlockX();
+            int treeZ = inFront.getBlockZ();
+            int groundY = player.getWorld().getHighestBlockYAt(treeX, treeZ);
+            Location base = new Location(player.getWorld(), treeX, groundY + 1, treeZ);
+
+            if (ChristmasTreeManager.create(base)) {
+                player.sendMessage(plugin.message("tree-created"));
+            } else {
+                player.sendMessage(plugin.message("tree-blocked"));
+            }
             return true;
         }
 
@@ -51,6 +79,10 @@ public final class NexusCommand implements CommandExecutor, TabCompleter {
             if (sender.hasPermission("newyearnexus.admin")
                     && "reload".startsWith(args[0].toLowerCase())) {
                 suggestions.add("reload");
+            }
+            if (sender.hasPermission("newyearnexus.tree")
+                    && "tree".startsWith(args[0].toLowerCase())) {
+                suggestions.add("tree");
             }
         }
         return suggestions;
