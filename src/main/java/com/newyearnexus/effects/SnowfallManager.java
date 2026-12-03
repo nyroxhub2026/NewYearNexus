@@ -21,7 +21,8 @@ public final class SnowfallManager {
 
     public void start() {
         stop();
-        if (!plugin.getConfig().getBoolean("holiday.snowfall.enabled", true)) {
+        if (!plugin.getConfig().getBoolean("settings.enabled", true)
+                || !plugin.getConfig().getBoolean("holiday.snowfall.enabled", true)) {
             return;
         }
 
