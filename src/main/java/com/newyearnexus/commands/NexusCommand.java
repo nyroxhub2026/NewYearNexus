@@ -28,9 +28,7 @@ public final class NexusCommand implements CommandExecutor, TabCompleter {
                 sender.sendMessage(plugin.message("countdown").replace("%time%", plugin.countdownText()));
                 return true;
             }
-            case "quests":
-            case "menu":
-            case "mission" -> {
+            case "quests", "menu", "mission" -> {
                 if (!(sender instanceof Player player)) {
                     sender.sendMessage(plugin.message("players-only"));
                     return true;
