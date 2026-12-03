@@ -2,7 +2,9 @@ package com.newyearnexus;
 
 import com.newyearnexus.commands.NexusCommand;
 import com.newyearnexus.effects.CountdownManager;
+import com.newyearnexus.effects.NewYearMusicManager;
 import com.newyearnexus.effects.SnowfallManager;
+import com.newyearnexus.holiday.SantaManager;
 import org.bukkit.ChatColor;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -10,6 +12,8 @@ import org.bukkit.plugin.java.JavaPlugin;
 public final class NewYearNexus extends JavaPlugin {
     private SnowfallManager snowfallManager;
     private CountdownManager countdownManager;
+    private NewYearMusicManager musicManager;
+    private SantaManager santaManager;
 
     @Override
     public void onEnable() {
@@ -22,35 +26,46 @@ public final class NewYearNexus extends JavaPlugin {
         }
         snowfallManager = new SnowfallManager(this);
         countdownManager = new CountdownManager(this);
+        musicManager = new NewYearMusicManager(this);
+        santaManager = new SantaManager(this);
+        getServer().getPluginManager().registerEvents(santaManager, this);
         snowfallManager.start();
         countdownManager.start();
+        musicManager.start();
         NexusCommand executor = new NexusCommand(this);
         command.setExecutor(executor);
         command.setTabCompleter(executor);
-        if (getConfig().getBoolean("settings.enabled", true))
-            getLogger().info("NewYearNexus v" + getDescription().getVersion() + " has been enabled!");
-        else getLogger().warning("The plugin is loaded, but settings.enabled is false.");
+        getLogger().info("NewYearNexus v" + getDescription().getVersion() + " has been enabled!");
     }
 
     @Override
     public void onDisable() {
         if (snowfallManager != null) snowfallManager.stop();
         if (countdownManager != null) countdownManager.stop();
+        if (musicManager != null) musicManager.stop();
         getLogger().info("NewYearNexus has been disabled.");
     }
 
     public void restartEffects() {
         if (snowfallManager != null) snowfallManager.start();
         if (countdownManager != null) countdownManager.start();
+        if (musicManager != null) musicManager.start();
     }
 
     public String countdownText() {
-        return countdownManager == null ? "Countdown is unavailable." : countdownManager.getRemainingText();
+        return countdownManager == null ? "—" : countdownManager.getRemainingText();
     }
 
+    public NewYearMusicManager music() { return musicManager; }
+    public SantaManager santa() { return santaManager; }
+
     public String message(String path) {
-        String prefix = getConfig().getString("messages.prefix", "&b&lNewYearNexus &8» ");
-        String body = getConfig().getString("messages." + path, "&cMissing message: " + path);
+        String language = getConfig().getString("settings.language", "hy").toLowerCase();
+        if (!language.equals("hy") && !language.equals("en") && !language.equals("ru")) language = "en";
+        String prefix = getConfig().getString("messages.translations." + language + ".prefix",
+                "&b&lNewYearNexus &8» ");
+        String body = getConfig().getString("messages.translations." + language + "." + path,
+                getConfig().getString("messages.translations.en." + path, "&cMissing message: " + path));
         return ChatColor.translateAlternateColorCodes('&', prefix + body);
     }
 }
