@@ -28,6 +28,16 @@ public final class NexusCommand implements CommandExecutor, TabCompleter {
                 sender.sendMessage(plugin.message("countdown").replace("%time%", plugin.countdownText()));
                 return true;
             }
+            case "quests":
+            case "menu":
+            case "mission" -> {
+                if (!(sender instanceof Player player)) {
+                    sender.sendMessage(plugin.message("players-only"));
+                    return true;
+                }
+                plugin.questMenu().open(player);
+                return true;
+            }
             case "reload" -> {
                 if (!admin(sender)) return true;
                 plugin.reloadConfig();
@@ -69,14 +79,6 @@ public final class NexusCommand implements CommandExecutor, TabCompleter {
                 }
                 boolean enabled = plugin.music().toggle(player);
                 player.sendMessage(plugin.message(enabled ? "music-on" : "music-off"));
-                return true;
-            }
-            case "mission" -> {
-                if (!(sender instanceof Player player)) {
-                    sender.sendMessage(plugin.message("players-only"));
-                    return true;
-                }
-                plugin.santa().showMission(player);
                 return true;
             }
             case "language" -> {
@@ -124,7 +126,7 @@ public final class NexusCommand implements CommandExecutor, TabCompleter {
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         List<String> suggestions = new ArrayList<>();
         if (args.length == 1) {
-            for (String value : List.of("about", "countdown", "tree", "santa", "music", "mission", "language", "timezone", "reload")) {
+            for (String value : List.of("about", "countdown", "tree", "santa", "music", "mission", "quests", "menu", "language", "timezone", "reload")) {
                 if (value.startsWith(args[0].toLowerCase())) suggestions.add(value);
             }
         } else if (args.length == 2 && args[0].equalsIgnoreCase("language") && sender.hasPermission("newyearnexus.admin")) {
